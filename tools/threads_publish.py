@@ -7,6 +7,7 @@ and can also be run on the Mac.
   python3 tools/threads_publish.py due              post the oldest post that is due (one per run)
   python3 tools/threads_publish.py check [DATE]     test everything for DATE without posting anything
   python3 tools/threads_publish.py list  [DATE]     show the schedule and what is already posted
+  python3 tools/threads_publish.py now DATE NUMBER  publish one chosen post right away
 
 Posts come from days/<DATE>/posts.md. Media is fetched by Threads from the
 GitHub Pages copy of this repo (PAGES_BASE). What has been posted is recorded
@@ -176,12 +177,40 @@ def cmd_due():
         save_state(state)
         return
     print(f"Posting {key(post)} ({post['name']}), scheduled {at:%I:%M %p}, {kind(post)}")
+    publish(uid, post, state)
+
+
+def publish(uid, post, state):
     cid = make_container(uid, post)
     pid = call("POST", f"{uid}/threads_publish", {"creation_id": cid})["id"]
+    # record it straight away, so a later error can't cause a second post
+    state[key(post)] = {"id": pid, "at": dt.datetime.now(TZ).isoformat()}
+    save_state(state)
     link = call("GET", pid, {"fields": "permalink"}).get("permalink")
-    state[key(post)] = {"id": pid, "permalink": link, "at": dt.datetime.now(TZ).isoformat()}
+    state[key(post)]["permalink"] = link
     save_state(state)
     print(f"Posted: {link}")
+
+
+def cmd_now(date, number):
+    """Publish one chosen post immediately, whatever its scheduled time."""
+    state = load_state()
+    post = next((p for p in read_day(ROOT / "days" / date) if p["n"] == number), None)
+    if post is None:
+        sys.exit(f"No post #{number} in days/{date}/posts.md")
+    if key(post) in state:
+        print(f"{key(post)} is already recorded ({state[key(post)].get('permalink')}); not posting again.")
+        return
+    uid = me()["id"]
+    dup = already_on_threads(uid, post)
+    if dup:
+        state[key(post)] = {"id": dup["id"], "permalink": dup.get("permalink"), "found": True,
+                            "at": dt.datetime.now(TZ).isoformat()}
+        save_state(state)
+        print(f"{key(post)} is already on Threads ({dup.get('permalink')}); not posting again.")
+        return
+    print(f"Posting {key(post)} now ({post['name']}), {kind(post)}")
+    publish(uid, post, state)
 
 
 def head(url):
@@ -248,6 +277,10 @@ def main():
             cmd_due()
         elif mode == "check":
             cmd_check(date)
+        elif mode == "now":
+            if len(sys.argv) < 4:
+                sys.exit("usage: threads_publish.py now DATE NUMBER")
+            cmd_now(date, int(sys.argv[3]))
         else:
             sys.exit(__doc__)
     except ApiError as e:

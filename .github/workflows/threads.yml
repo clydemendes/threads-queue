@@ -10,12 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = test without posting, due = post what is due now, list = show status"
+        description: "check = test without posting, due = post what is due, list = show status, now = publish one post right away"
         default: check
         type: choice
-        options: [check, due, list]
+        options: [check, due, list, now]
       date:
-        description: "Day to check or list (YYYY-MM-DD). Empty = today."
+        description: "Day to check, list or post from (YYYY-MM-DD). Empty = today."
+        required: false
+      number:
+        description: "Mode now only: which post number to publish (date is required too)"
         required: false
 
 concurrency:
@@ -36,7 +39,10 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           PAGES_BASE: https://clydemendes.github.io/threads-queue
           TZ_NAME: America/New_York
-        run: python3 tools/threads_publish.py "${{ github.event.inputs.mode || 'due' }}" ${{ github.event.inputs.date }}
+          MODE: ${{ github.event.inputs.mode || 'due' }}
+          DATE: ${{ github.event.inputs.date }}
+          NUMBER: ${{ github.event.inputs.number }}
+        run: python3 tools/threads_publish.py "$MODE" $DATE $NUMBER
       - name: Record what was posted
         if: always()
         run: |

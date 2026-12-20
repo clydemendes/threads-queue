@@ -24,6 +24,7 @@ through the official Threads API.
 ```
 python3 tools/threads_publish.py list 2026-12-20     what is posted / still waiting
 python3 tools/threads_publish.py check 2026-12-20    test the token + media without posting
+gh workflow run threads.yml -f mode=now -f date=2026-12-20 -f number=1    publish one post right away
 python3 tools/threads_token.py                       save a new token (hidden typing)
 python3 tools/threads_token.py refresh               renew the token for 60 more days
 ```

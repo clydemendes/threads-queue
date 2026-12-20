@@ -86,7 +86,7 @@ def main():
     token = getpass.getpass("Paste the access token (typing is hidden), then press Return: ").strip()
     if not token:
         sys.exit("No token entered.")
-    secret = getpass.getpass("Paste the Threads app secret (hidden). It makes the token last 60 days: ").strip()
+    secret = getpass.getpass("Now just press Return. (Meta's 'Generate Access Token' button already gives a 60-day token.) ").strip()
     expires_in = None
     if secret:
         data, err = get(f"{GRAPH}/access_token",
@@ -98,7 +98,7 @@ def main():
         else:
             print("Kept the token as it is (Meta says it is already a 60-day one).")
     else:
-        print("No app secret given. If this was a 1-hour token, it will stop working in an hour.")
+        pass  # tokens from the Generate Access Token button are already long-lived
     acct = check(token)
     print(f"Token works: it posts as @{acct['username']}.")
     save(token, expires_in)
