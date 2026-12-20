@@ -49,8 +49,6 @@ def load_token():
         r = subprocess.run(["security", "find-generic-password", "-s", KEYCHAIN[0], "-a", KEYCHAIN[1], "-w"],
                            capture_output=True, text=True)
         tok = r.stdout.strip()
-    if not tok:
-        sys.exit("No Threads access token found. Run: python3 tools/threads_token.py")
     return tok
 
 
@@ -241,6 +239,10 @@ def main():
     if mode == "list":
         return cmd_list(date)
     TOKEN = load_token()
+    if not TOKEN:
+        if mode == "due":   # scheduled runs stay quiet until the token is saved
+            return print("No Threads access token saved yet; nothing posted.")
+        sys.exit("No Threads access token found. Run: python3 tools/threads_token.py")
     try:
         if mode == "due":
             cmd_due()
