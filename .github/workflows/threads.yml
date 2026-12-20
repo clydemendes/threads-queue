@@ -1,0 +1,50 @@
+name: Threads autopost
+
+# Every 10 minutes from 7 AM to 11 PM New York time (cron runs in UTC),
+# post the oldest post that is due. Run it by hand with mode "check" to test
+# everything without posting.
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 12-23 * * *"
+    - cron: "3,13,23,33,43,53 0-3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test without posting, due = post what is due now, list = show status"
+        default: check
+        type: choice
+        options: [check, due, list]
+      date:
+        description: "Day to check or list (YYYY-MM-DD). Empty = today."
+        required: false
+
+concurrency:
+  group: threads-autopost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post to Threads
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PAGES_BASE: https://clydemendes.github.io/threads-queue
+          TZ_NAME: America/New_York
+        run: python3 tools/threads_publish.py "${{ github.event.inputs.mode || 'due' }}" ${{ github.event.inputs.date }}
+      - name: Record what was posted
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain published.json)" ]; then
+            git config user.name "threads-autopost"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add published.json
+            git commit -m "Posted to Threads"
+            git pull --rebase
+            git push
+          fi

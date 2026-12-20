@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.sub { margin-top: 14px; font-size: 32px; font-weight: 600; color: var(--dim); }
+.sliders { margin-top: 48px; padding: 24px 44px 44px; }
+.s { padding-top: 46px; }
+.s .top { display: flex; justify-content: space-between; align-items: baseline; }
+.s .name { font-weight: 700; font-size: 42px; }
+.s .val { font-family: Menlo, monospace; font-weight: 700; font-size: 48px; color: var(--yellow); }
+.track { position: relative; margin-top: 22px; height: 12px; border-radius: 5px; background: rgba(214,232,255,0.14); }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg, #8a6a2a, var(--yellow)); }
+.knob { position: absolute; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 18px rgba(255,189,63,0.6); }
+.ends { display: flex; justify-content: space-between; margin-top: 14px; font-size: 23px; color: var(--faint); font-weight: 600; }
+.chips { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; }
+.chip { padding: 18px 24px; font-size: 30px; font-weight: 700; }
+.chip span { color: var(--dim); font-weight: 600; }
+</style></head><body><div class="card">
+<div class="kicker">ElevenLabs · my cloned voice</div>
+<div class="head">My <span class="y">voice</span> settings</div>
+<div class="sub">Locked. The same for every video.</div>
+<div class="panel sliders">
+ <div class="s"><div class="top"><div class="name">Stability</div><div class="val">0.34</div></div><div class="track"><div class="fill" style="width:34%"></div><div class="knob" style="left:34%"></div></div><div class="ends"><span>more expressive</span><span>more stable</span></div></div>
+ <div class="s"><div class="top"><div class="name">Similarity</div><div class="val">0.68</div></div><div class="track"><div class="fill" style="width:68%"></div><div class="knob" style="left:68%"></div></div><div class="ends"><span>low</span><span>high</span></div></div>
+ <div class="s"><div class="top"><div class="name">Style</div><div class="val">0.9</div></div><div class="track"><div class="fill" style="width:90%"></div><div class="knob" style="left:90%"></div></div><div class="ends"><span>none</span><span>exaggerated</span></div></div>
+ <div class="s"><div class="top"><div class="name">Speed</div><div class="val">1.03</div></div><div class="track"><div class="fill" style="width:66%"></div><div class="knob" style="left:66%"></div></div><div class="ends"><span>0.7 slower</span><span>1.2 faster</span></div></div>
+</div>
+<div class="chips">
+ <div class="panel chip"><span>Model</span> Multilingual v2</div>
+ <div class="panel chip"><span>Seed</span> 424242</div>
+ <div class="panel chip"><span>Speaker boost</span> off</div>
+</div>
+</div><div class="handle">@itsclydemendes</div></body></html>

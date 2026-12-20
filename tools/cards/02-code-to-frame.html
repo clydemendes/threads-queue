@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+pre { font-family: Menlo, monospace; font-size: 21px; line-height: 32px; padding: 26px 30px; color: var(--ink); white-space: pre; }
+.c { color: var(--faint); } .s { color: var(--green); } .k { color: var(--blue); } .n { color: var(--yellow); }
+.shot { margin-top: 24px; height: 672px; background-image: url(frame_paste_there.png); background-size: 960px auto; background-position: 0 -316px; }
+.note { margin-top: 16px; text-align: center; font-size: 25px; font-weight: 600; color: var(--dim); }
+.note code { font-family: Menlo, monospace; color: var(--yellow); font-size: 23px; }
+</style></head><body><div class="card">
+<div class="kicker">One real scene from my macOS video</div>
+<div class="head">The code <span class="y">↓</span> the frame</div>
+<pre class="panel" style="margin-top:28px"><span class="c">// 9:15 · Universal Clipboard: copy on the iPhone, paste on the Mac</span>
+<span class="k">const</span> tCo = at(<span class="s">'copy'</span>), tPa = at(<span class="s">'paste'</span>), tMac = at(<span class="s">'mac'</span>);
+<span class="c">// the link flies from the phone to the Mac in an arc</span>
+<span class="k">const</span> f = cl((t - tPa + <span class="n">0.05</span>) / <span class="n">0.6</span>);
+<span class="k">const</span> x = K.lerp(p0.x, p1.x, k),
+      y = K.lerp(p0.y, p1.y, k) - Math.sin(Math.PI * k) * <span class="n">220</span>;
+big(st, t, tCo - <span class="n">0.1</span>, [[<span class="s">'COPY '</span>, C.ink], [<span class="s">'HERE'</span>, C.ok]], <span class="n">420</span>);
+big(st, t, tPa - <span class="n">0.1</span>, [[<span class="s">'PASTE '</span>, C.ink], [<span class="s">'THERE'</span>, C.ok]], <span class="n">420</span>);</pre>
+<div class="shot"></div>
+<div class="note"><code>at('paste')</code> = the exact moment my voice says "paste"</div>
+</div><div class="handle">@itsclydemendes</div></body></html>

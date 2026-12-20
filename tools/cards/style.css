@@ -1,0 +1,30 @@
+/* House style for Threads image cards: matches the look of the videos
+   (black background, SF Pro Display, white ink + one accent colour). */
+:root {
+  --ink: #F3F7FD;
+  --dim: #AEBCCF;
+  --faint: #5E6B7E;
+  --yellow: #FFBD3F;
+  --red: #FF5449;
+  --green: #4ADE80;
+  --blue: #4DB0FF;
+  --panel: rgba(18, 24, 36, 0.92);
+  --line: rgba(214, 232, 255, 0.16);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body {
+  background: radial-gradient(ellipse 90% 70% at 50% 38%, #0F1828 0%, #070A10 58%, #030406 100%);
+  color: var(--ink);
+  font-family: "SF Pro Display", -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+.card { position: absolute; inset: 0; padding: 64px 60px 56px; display: flex; flex-direction: column; }
+.kicker { font-weight: 700; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); }
+.head { font-weight: 800; font-size: 74px; line-height: 1.02; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 14px; }
+.y { color: var(--yellow); } .r { color: var(--red); } .g { color: var(--green); } .b { color: var(--blue); }
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 28px; }
+.label { font-weight: 700; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; }
+.handle { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-weight: 600; font-size: 24px; color: var(--faint); letter-spacing: 1px; }
+.shot { border-radius: 24px; border: 2px solid var(--line); background-repeat: no-repeat; }

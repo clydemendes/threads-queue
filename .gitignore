@@ -1,0 +1,4 @@
+.DS_Store
+.env
+token-info.json
+__pycache__/
